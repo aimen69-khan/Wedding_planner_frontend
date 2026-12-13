@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #FBF4E9;
+    color: #241419;
+    /* Prevent iOS rubber-banding jitter on the fixed mobile bottom nav. */
+    overscroll-behavior-y: none;
+  }
+  /* Larger, easier-to-read base text on phones. */
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #F6E7D6; }
+  ::-webkit-scrollbar-thumb { background: #5B1A2E; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3A0A18; }
+
+  /* Touch targets meet the 44px Apple/Google minimum. */
+  button, a, [role="button"] { touch-action: manipulation; }
+
+  h1, h2, h3 { letter-spacing: -0.015em; }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-burg text-gold-light font-semibold py-3 px-6 rounded-2xl
+           transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-lg hover:bg-burg-light
+           active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 bg-gold text-burg-ink font-semibold py-3 px-6 rounded-2xl
+           transition-all duration-200 hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-gold
+           active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-gold text-gold-dark font-semibold
+           py-2 px-5 rounded-2xl transition-all duration-200 hover:bg-gold hover:text-burg-ink;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 text-ink-soft font-medium py-2 px-3 rounded-xl
+           transition-colors hover:bg-blush hover:text-burg;
+  }
+
+  /* ── Inputs ─────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-blush-2 rounded-2xl bg-cream text-ink
+           outline-none transition-all duration-200 placeholder:text-ink-muted
+           focus:border-gold focus:bg-white focus:shadow-soft;
+  }
+  .input-sm {
+    @apply w-full px-3.5 py-2.5 border-2 border-blush-2 rounded-xl bg-white text-ink text-sm
+           outline-none transition-all duration-200 placeholder:text-ink-muted
+           focus:border-gold focus:shadow-soft;
+  }
+  /* `input-base` — used by the catering menu form and other
+     vendor self-service forms. Sits between `input-field` (the big
+     login inputs) and `input-sm` (the dense table-row inputs). */
+  .input-base {
+    @apply w-full px-3.5 py-2.5 border-2 border-blush-2 rounded-xl bg-cream text-ink text-sm
+           outline-none transition-all duration-200 placeholder:text-ink-muted
+           focus:border-gold focus:bg-white focus:shadow-soft;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-3xl border border-blush-2 shadow-card overflow-hidden
+           transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-lg hover:border-gold/40;
+  }
+  .card-soft {
+    @apply bg-white rounded-3xl border border-blush-2 shadow-soft overflow-hidden;
+  }
+
+  /* ── Modal ───────────────────────────────────────────────── */
+  .modal-overlay {
+    @apply fixed inset-0 bg-burg-ink/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center sm:p-4;
+  }
+  .modal-box {
+    @apply bg-white w-full max-h-[94vh] overflow-y-auto shadow-2xl
+           rounded-t-3xl sm:rounded-3xl animate-scale-in;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────── */
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide; }
+  .badge-gold { @apply bg-gold-soft text-gold-dark; }
+  .badge-green { @apply bg-green-100 text-green-800; }
+  .badge-red { @apply bg-red-100 text-red-800; }
+  .badge-burg { @apply bg-blush text-burg; }
+  .badge-rose { @apply bg-rose-soft text-rose; }
+  .badge-sage { @apply bg-sage-soft text-sage; }
+  .badge-verified { @apply bg-green-50 text-green-700 border border-green-200; }
+
+  /* ── Section / layout helpers ────────────────────────────── */
+  .section-title { @apply font-playfair text-2xl sm:text-3xl font-bold text-burg; }
+  .section-eyebrow {
+    @apply text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-gold-dark;
+  }
+  .nav-glass { @apply bg-burg/95 backdrop-blur-md sticky top-0 z-40 shadow-card; }
+
+  /* ── Mobile bottom nav (new) ─────────────────────────────── */
+  .mobile-tab {
+    @apply flex flex-col items-center justify-center gap-0.5 flex-1 py-2 text-[10px] font-semibold
+           text-gold/60 transition-colors;
+  }
+  .mobile-tab[data-active="true"] { @apply text-gold; }
+}
+
+@layer utilities {
+  .animate-delay-1 { animation-delay: 0.07s; }
+  .animate-delay-2 { animation-delay: 0.14s; }
+  .animate-delay-3 { animation-delay: 0.21s; }
+  .animate-delay-4 { animation-delay: 0.28s; }
+  .text-gradient {
+    background: linear-gradient(135deg, #E6C977, #C9A24B 60%, #A8822F);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .bg-hero {
+    background:
+      radial-gradient(circle at 20% 0%, rgba(201,162,75,0.18), transparent 45%),
+      radial-gradient(circle at 90% 100%, rgba(200,75,107,0.14), transparent 50%),
+      linear-gradient(135deg, #2A050E 0%, #3A0A18 45%, #5B1A2E 100%);
+  }
+  .bg-gold-gradient { background: linear-gradient(135deg, #E6C977, #C9A24B 60%, #A8822F); }
+  .bg-burg-gradient { background: linear-gradient(135deg, #3A0A18, #5B1A2E 60%, #7A2A40); }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .text-shadow { text-shadow: 0 2px 12px rgba(0,0,0,0.45); }
+  .text-shadow-sm { text-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+  .glass-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(230,201,119,0.25); }
+  /* Safe-area padding for iOS notch + the fixed bottom nav. */
+  .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5rem); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  /* Hide the bottom-nav-only padding on desktop. */
+  @media (min-width: 768px) { .pb-safe { padding-bottom: 0; } }
+}
