@@ -46,11 +46,11 @@ cards and JSON-LD structured data via the App Router `metadata` and
 ```bash
 cd frontend-next
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # local http://localhost:3000  | live https://wedding-planner-frontend-coral.vercel.app
 ```
 
 The dev server proxies `/api` and `/uploads` to the Express backend
-(`http://localhost:5000` by default — override with `BACKEND_URL`).
+(`https://wedding-planner-backend-nine.vercel.app` by default — override with `BACKEND_URL`).
 
 ## Production
 
@@ -66,7 +66,7 @@ components fetch from the right place.
 
 | Var | Default | Purpose |
 | --- | --- | --- |
-| `BACKEND_URL` | `http://localhost:5000` | Express backend origin (server fetches + dev proxy) |
+| `BACKEND_URL` | `https://wedding-planner-backend-nine.vercel.app` | Express backend origin (server fetches + rewrites) |
 
 ## SEO checklist (what this gives you out of the box)
 

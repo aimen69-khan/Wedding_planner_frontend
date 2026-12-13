@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const BACKEND = process.env.BACKEND_URL || 'http://localhost:5000'
+const BACKEND = process.env.BACKEND_URL || 'https://wedding-planner-backend-nine.vercel.app'
 
 const nextConfig = {
   reactStrictMode: true,
@@ -21,7 +21,8 @@ const nextConfig = {
     remotePatterns: [
       { protocol: 'http', hostname: 'localhost' },
       { protocol: 'https', hostname: 'z-cdn.chatglm.cn' },
-      { protocol: 'https', hostname: 'shaadiplanner.pk' },
+      { protocol: 'https', hostname: 'mehfilbithao.pk' },
+      { protocol: 'https', hostname: 'wedding-planner-backend-nine.vercel.app' },
     ],
   },
 }
